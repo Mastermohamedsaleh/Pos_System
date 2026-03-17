@@ -50,6 +50,9 @@ return [
       'show_products'=>'Show Products',
       'print'=>'Print',
       'read'=>'Read',
+      'returnorderclient'=>'Returnorder',
+      'cash'=>'Cash',
+      'gain'=>'Gain',
       'setting'=>'Setting',
       'logout'=>'Logout'
    

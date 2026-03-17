@@ -19,45 +19,49 @@
         </div>
 
         <ul class="sidebar-menu" data-widget="tree">
-        <li><a href="{{URL('/')}}"><i class="fa fa-th"></i><span>الرئيسيه</span></a></li>
+        <li><a href="{{URL('/')}}"><i class="fa fa-th"></i><span>@lang('site.dashboard')</span></a></li>
 
 
             @if(auth()->user()->hasPermission('users_read'))
-            <li><a href="{{URL('users')}}"><i class="fa fa-th"></i><span>المشرفين</span></a></li>
+            <li><a href="{{URL('users')}}"><i class="fa fa-th"></i><span>@lang('site.users')</span></a></li>
+           @endif
+
+            @if(auth()->user()->hasPermission('users_read'))
+            <li><a href="{{URL('clients')}}"><i class="fa fa-th"></i><span>@lang('site.clients')</span></a></li>
            @endif
 
 
            @if(auth()->user()->hasPermission('categories_read'))
-           <li><a href="{{URL('categories')}}"><i class="fa fa-th"></i><span>الاقسام</span></a></li>
+           <li><a href="{{URL('categories')}}"><i class="fa fa-th"></i><span>@lang('site.categories')</span></a></li>
            @endif
 
            @if(auth()->user()->hasPermission('products_read'))
-           <li><a href="{{URL('prodects')}}"><i class="fa fa-th"></i><span>المنتجات</span></a></li>         
+           <li><a href="{{URL('prodects')}}"><i class="fa fa-th"></i><span>@lang('site.products')</span></a></li>         
            @endif
 
 
 
 
            @if(auth()->user()->hasPermission('orderclient_read'))
-           <li><a href="{{URL('orderclient')}}"><i class="fa fa-th"></i><span>بيع</span></a></li>         
+           <li><a href="{{URL('orderclient')}}"><i class="fa fa-th"></i><span>@lang('site.orders')</span></a></li>         
            @endif
 
            @if(auth()->user()->hasPermission('returnorderclient_read'))
-           <li><a href="{{URL('returnorderclient')}}"><i class="fa fa-th"></i><span>مرتجع بيع</span></a></li>         
+           <li><a href="{{URL('returnorderclient')}}"><i class="fa fa-th"></i><span>@lang('site.returnorderclient')</span></a></li>         
            @endif
 
            @if(auth()->user()->hasPermission('cash_read'))
-           <li><a href="{{URL('cash')}}"><i class="fa fa-th"></i><span>الخزنه</span></a></li>         
+           <li><a href="{{URL('cash')}}"><i class="fa fa-th"></i><span>@lang('site.cash')</span></a></li>         
            @endif
 
            @if(auth()->user()->hasPermission('gain_read'))
-           <li><a href="{{URL('gain')}}"><i class="fa fa-th"></i><span>مكسب اليوم</span></a></li>         
+           <li><a href="{{URL('gain')}}"><i class="fa fa-th"></i><span>@lang('site.gain')</span></a></li>         
            @endif
 
 
 
         
-           <li><a href="{{ URL('setting'  , auth()->user()->id ) }}"><i class="fa fa-th"></i><span>الاعدادات</span></a></li>         
+           <li><a href="{{ URL('setting'  , auth()->user()->id ) }}"><i class="fa fa-th"></i><span>@lang('site.setting')</span></a></li>         
     
 
 

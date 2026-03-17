@@ -46,27 +46,14 @@ class ReturnOrderController extends Controller
 
     public function savereturnorder(Request $request)
     {
-    
-
 
     foreach ($request->products as $productData) {
         $product = Prodect::where('barcode', $productData['barcode'])->first();
 
 
-
         // خصم الكمية المطلوبة
         $product->stock += $productData['quantity'];
         $product->save();
-
-
- 
-        
-
-
-
-      
-
-
 
     }
     $amount = CashVaultLog::where('id',1)->first();

@@ -24,18 +24,18 @@ class CategoryController extends Controller
   
     public function store(Request $request)
     {
-           
         $request->validate([
-            'name' => 'required',
-        ]);        
+            'name_ar' => 'required',
+            'name_en' => 'required',
+        ]);       
 
         $category = new Category();
 
-        $category->name = $request->name;
+        $category->name = ['en'=>$request->name_en , 'ar'=>$request->name_ar];
  
         $category->save();
 
-        session()->flash('success', 'اضافه ناجحه');
+        session()->flash('success', __('site.added_successfully'));
         return redirect()->route('categories.index');
  
           
@@ -64,14 +64,15 @@ class CategoryController extends Controller
         $category =  category::findOrfail($id);
 
         $request->validate([
-            'name' => 'required',
+            'name_ar' => 'required',
+            'name_en' => 'required',
         ]);        
 
-        $category->name = $request->name;
+      $category->name = ['en'=>$request->name_en , 'ar'=>$request->name_ar];
  
         $category->save();
 
-        session()->flash('success', 'تم التعديل بنجاح');
+       session()->flash('success', __('site.updated_successfully'));
         return redirect()->route('categories.index');
          
     }

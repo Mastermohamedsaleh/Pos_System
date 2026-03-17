@@ -12,6 +12,7 @@
         "laravel/sanctum": "^2.14",
         "laravel/tinker": "^2.7",
         "laravel/ui": "^4.2",
+        "livewire/livewire": "^2.12",
         "mcamara/laravel-localization": "^1.8",
         "santigarcor/laratrust": "^7.2",
         "spatie/laravel-translatable": "^6.3"

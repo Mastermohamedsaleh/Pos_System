@@ -6,7 +6,7 @@
 
         <section class="content-header">
 
-            <h1>الاقسام</h1>
+            <h1>@lang('site.category')</h1>
 
 
             @if(Session::has('success'))
@@ -15,8 +15,8 @@
 
 
             <ol class="breadcrumb">
-                <li><a href="{{url('/')}}"><i class="fa fa-dashboard"></i> الرئيسيه</a></li>
-                <li class="active">الاقسام</li>
+                <li><a href="{{url('/')}}"><i class="fa fa-dashboard"></i> @lang('site.dashboard')</a></li>
+                <li class="active">@lang('site.category')</li>
             </ol>
         </section>
 
@@ -26,7 +26,7 @@
 
                 <div class="box-header with-border">
 
-                    <h3 class="box-title" style="margin-bottom: 15px">الاقسام </h3>
+                    <h3 class="box-title" style="margin-bottom: 15px">@lang('site.category') </h3>
 
                     <form action="{{ route('categories.index') }}" method="get">
 
@@ -37,9 +37,9 @@
                             </div>
 
                             <div class="col-md-4">
-                                <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> بحث</button>
+                                <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> @lang('site.search')</button>
                             
-                                    <a href="{{ route('categories.create') }}" class="btn btn-primary"><i class="fa fa-plus"></i> اضافه</a>
+                                    <a href="{{ route('categories.create') }}" class="btn btn-primary"><i class="fa fa-plus"></i> @lang('site.add')</a>
                                
                             </div>
 
