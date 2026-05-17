@@ -9,6 +9,7 @@ use App\Models\Client;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\Prodect;
+use Illuminate\Support\Facades\DB;
 
 class OrderController extends Controller
 {
@@ -37,36 +38,38 @@ class OrderController extends Controller
     }
 
 
-    public function store(Request  $request){
-       
+public function store(Request $request)
+{
+    try {
 
+        DB::transaction(function () use ($request) {
 
-     $order = Order::create(['client_id'=>$request->client_id , 'total_price'=>$request->total_price]);
+            $order = Order::create([
+                'client_id'   => $request->client_id,
+                'total_price' => $request->total_price
+            ]);
 
-      foreach ($request->products as  $index=>$product){
+            foreach ($request->products as $index => $product) {
 
+                $product = Prodect::findOrFail($product);
 
-        $product = Prodect::findOrfail($product);
+                $order->products()->attach($product->id, [
+                    'quantity' => $request->quantity[$index]
+                ]);
 
-        $order->products()->attach($product , [ 'quantity'=>$request->quantity[$index] ] );
-      
-        
-        $product->update([
-            'stock' => $product->stock - $request->quantity[$index]
-        ]);
+                $product->update([
+                    'stock' => $product->stock - $request->quantity[$index]
+                ]);
+            }
 
-     }//end foreach
+        });
 
+    } catch (\Throwable $th) {
 
+        return 'there is thing wrong'.$th->getMessage();  
 
-     session()->flash('success', __('site.added_successfully'));
-     return redirect()->route('orders');
-
-
-
-
-
-    }//end store
+    }
+}
 
     public function products(Order $order)
     {
